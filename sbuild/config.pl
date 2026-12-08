@@ -1,10 +1,14 @@
 # this config is derived from https://anarc.at/blog/2022-04-27-sbuild-qemu/
 
 # Name to use as override in .changes files for the Maintainer: field
+#$maintainer_name = 'Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>';
 $maintainer_name = 'Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>';
 
 # run autopkgtest inside the schroot
 $run_autopkgtest = 1;
+
+# Generate a *_source.changes file suitable for dput
+$source_only_changes = 1;
 
 # Use schroots
 #$chroot_mode = "schroot";
@@ -12,6 +16,7 @@ $run_autopkgtest = 1;
 
 # Use unshare:
 $chroot_mode = "unshare";
+$unshare_tmpdir_template = '/var/tmp/tmp.sbuild.XXXXXXXXXX';
 $unshare_mmdebstrap_keep_tarball = 1;
 
 # have autopkgtest use qemu
@@ -39,6 +44,7 @@ $unshare_mmdebstrap_keep_tarball = 1;
 
 
 # Default distribution to build.
+#$distribution = "unstable";
 $distribution = "resolute";
 # Build arch-all by default.
 $build_arch_all = 1;
@@ -53,11 +59,13 @@ $clean_source = 0;
 $verbose = 1;
 
 #$build_dir = '/home/rmcnew/work/schroot/build';
+chomp(my $CPU_CORES = `nproc`);
 $build_environment = {
-    'DEB_BUILD_OPTIONS' => 'parallel=16'
+    'DEB_BUILD_OPTIONS' => "parallel=${CPU_CORES}"
 };
 
 $log_dir = '/home/rmcnew/work/schroot/logs';
+
 
 #$resolve_alternatives = 1;
 
@@ -77,7 +85,7 @@ $external_commands = {
 # $purge_session = 'never';
 # $purge_build_deps = 'never';
 
-$dpkg_buildpackage_user_options = ['-j16'];
+$dpkg_buildpackage_user_options = ["-j${CPU_CORES}"];
 
 # Directory for chroot symlinks and sbuild logs.  Defaults to the
 # current directory if unspecified.

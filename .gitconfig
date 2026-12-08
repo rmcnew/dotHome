@@ -1,7 +1,13 @@
-[user]
-	email = scott.mcnew@canonical.com
-	name = Richard Scott McNew
-	signingkey = EE7615637174E222B64E10675085CAD223AD488F
+# Select correct user config depending on the remote (work GitLab or personal GitHub)
+[includeIf "hasconfig:remote.*.url:git@salsa.debian.org:**"]
+    path = .gitconfig-personal
+[includeIf "hasconfig:remote.*.url:https://salsa.debian.org/**"]
+    path = .gitconfig-personal
+[includeIf "hasconfig:remote.*.url:git@github.com:**"]
+    path = .gitconfig-work
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+    path = .gitconfig-work
+
 [gitubuntu]
 	lpuser = richard-scott-mcnew
 [log]
@@ -13,6 +19,8 @@
     summary = true
     stat = true
 	tool = vimdiff
+[tag]
+    gpgsign = true
 [core]
     whitespace = trailing-space,space-before-tab
 [diff "ruby"]
