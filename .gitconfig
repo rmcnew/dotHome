@@ -1,7 +1,9 @@
-# Select correct user config depending on the remote (work GitLab or personal GitHub)
+# Select correct user config depending on the remote (Debian GitLab or work GitHub)
 [includeIf "hasconfig:remote.*.url:git@salsa.debian.org:**"]
     path = .gitconfig-personal
 [includeIf "hasconfig:remote.*.url:https://salsa.debian.org/**"]
+    path = .gitconfig-personal
+[includeIf "hasconfig:remote.*.url:https://github.com/rmcnew/**"]
     path = .gitconfig-personal
 [includeIf "hasconfig:remote.*.url:git@github.com:**"]
     path = .gitconfig-work

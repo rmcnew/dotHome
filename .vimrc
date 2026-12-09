@@ -4,6 +4,7 @@ set nocompatible     " do not emulate vi (this is set first because it has side 
 set term=xterm-256color
 set encoding=utf-8
 set fileencoding=utf-8
+set clipboard=unnamedplus
 
 if has("win32") || has("win64")
     set shell=powershell
@@ -12,7 +13,7 @@ if has("win32") || has("win64")
     set shellxquote=
     let TMP="C:/tmp"
 else 
-    set shell=/bin/zsh  " define the preferred shell
+    set shell=/usr/bin/fish  " define the preferred shell
 endif
 
 syntax on

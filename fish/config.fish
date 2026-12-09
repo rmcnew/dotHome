@@ -32,7 +32,7 @@ set -gx LC_ALL en_US.UTF-8
 set -gx TERM xterm-256color
 set -gx EDITOR vim
 set -gx VISUAL vim
-set -gx PATH "$HOME/bin:$HOME/.cargo/bin:/snap/bin:$HOME/go/bin:$HOME/util/devcontainers/bin:$PATH"
+set -gx PATH "$HOME/bin:$HOME/.cargo/bin:/usr/lib/rust-latest/bin:/snap/bin:$HOME/go/bin:$PATH"
 set -gx DEBFULLNAME "Richard Scott McNew"
 set -gx DEBEMAIL "scott.mcnew@canonical.com"
 set -gx DEBSIGN_PROGRAM /bin/gpg
@@ -45,7 +45,7 @@ set -gx UB_ARCH_TARGETS amd64 arm64 armhf ppc64el riscv64 s390x
 # Ubuntu LTS releases with Rust needs
 set -gx UB_LTS_RELEASES resolute noble jammy
 # Current Ubuntu non-LTS releases
-set -gx UB_NON_LTS_RELEASES plucky questing stonking
+set -gx UB_NON_LTS_RELEASES plucky questing stonking tenacious
 set -gx UB_RELEASES $UB_LTS_RELEASES $UB_NON_LTS_RELEASES
 
 # confirm function
@@ -216,5 +216,5 @@ function fish_prompt
         git status -sb --no-column --porcelain | grep -oe "ahead [0-9]*, behind [0-9]*" | string replace "ahead " " ⬆" | string replace ", behind " " ⬇" | xargs echo -n ""; or true
     end
 
-    set -q __ssh && echo -n '🖧  ' || echo -n '➤ '
+    set -q __ssh && echo -n ' 🖧  ' || echo -n ' ➤ '
 end
