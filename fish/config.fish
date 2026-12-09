@@ -216,5 +216,5 @@ function fish_prompt
         git status -sb --no-column --porcelain | grep -oe "ahead [0-9]*, behind [0-9]*" | string replace "ahead " " ⬆" | string replace ", behind " " ⬇" | xargs echo -n ""; or true
     end
 
-    set -q __ssh && echo -n ' 🖧  ' || echo -n ' ➤ '
+    set -q __ssh && echo -n '🖧  ' || echo -n '➤ '
 end
