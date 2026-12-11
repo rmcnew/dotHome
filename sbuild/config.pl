@@ -64,7 +64,8 @@ $build_environment = {
     'DEB_BUILD_OPTIONS' => "parallel=${CPU_CORES}"
 };
 
-$log_dir = '/home/rmcnew/work/schroot/logs';
+# Put the build log in PWD
+#$log_dir = '/home/rmcnew/work/schroot/logs';
 
 
 #$resolve_alternatives = 1;
